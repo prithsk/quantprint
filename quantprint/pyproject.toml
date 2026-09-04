@@ -1,0 +1,12 @@
+[project]
+name = "quantprint"
+version = "0.1.0"
+description = "Fingerprint which model and quantization an LLM API is really serving, from top-k logprobs alone."
+requires-python = ">=3.10"
+dependencies = ["numpy", "scikit-learn", "joblib", "requests"]
+
+[project.optional-dependencies]
+gpu = ["torch", "transformers>=4.44", "accelerate", "bitsandbytes"]
+
+[tool.setuptools.packages.find]
+include = ["quantprint*"]

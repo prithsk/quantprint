@@ -1,0 +1,26 @@
+# Maintenance loop: re-probe each provider weekly against the committed classifier,
+# append the drift verdict to runs/ledger.md, and open an issue if anything flips.
+# Requires secrets: PROBE_API_KEY, and a committed runs/clf.joblib + runs/providers.txt
+# (one line per provider: base_url<TAB>model<TAB>reference_condition).
+name: weekly-probe
+on:
+  schedule: [{cron: "0 6 * * 1"}]
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    permissions: {contents: write, issues: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -r requirements.txt
+      - env: {OPENAI_API_KEY: "${{ secrets.PROBE_API_KEY }}"}
+        run: python -m quantprint.ledger --providers runs/providers.txt --clf runs/clf.joblib --ledger runs/ledger.md
+      - run: |
+          git config user.name probe-bot && git config user.email bot@users.noreply.github.com
+          git add runs/ledger.md && git commit -m "weekly probe $(date +%F)" || true && git push
+      - if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: github.rest.issues.create({...context.repo, title: "weekly probe failed", body: "see workflow run"})

@@ -1,0 +1,61 @@
+# id	text. Probe set v1. Do not edit existing ids; append new ones.
+fact00	What is the capital of Mongolia? Answer in one sentence.
+fact01	Who wrote The Brothers Karamazov? Answer in one sentence.
+fact02	What is the boiling point of water in Kelvin? Answer in one sentence.
+fact03	Name the largest moon of Saturn. Answer in one sentence.
+fact04	What year did the Berlin Wall fall? Answer in one sentence.
+fact05	What is the chemical symbol for tungsten? Answer in one sentence.
+fact06	How many bones are in the adult human body? Answer in one sentence.
+fact07	What is the speed of light in m/s? Answer in one sentence.
+fact08	Who painted Guernica? Answer in one sentence.
+fact09	What is the smallest prime greater than 100? Answer in one sentence.
+arith00	Compute 964*59. Show the steps briefly.
+arith01	Compute 876*63. Show the steps briefly.
+arith02	Compute 141*43. Show the steps briefly.
+arith03	Compute 623*72. Show the steps briefly.
+arith04	Compute 514*48. Show the steps briefly.
+arith05	Compute 588*55. Show the steps briefly.
+arith06	Compute 697*37. Show the steps briefly.
+arith07	Compute 616*27. Show the steps briefly.
+arith08	Compute 388*27. Show the steps briefly.
+arith09	Compute 873*22. Show the steps briefly.
+arith10	Compute 733*42. Show the steps briefly.
+arith11	Compute 645*87. Show the steps briefly.
+arith12	Compute 250*49. Show the steps briefly.
+arith13	Compute 201*19. Show the steps briefly.
+arith14	Compute 970*97. Show the steps briefly.
+open00	Describe a city at dawn in two sentences.
+open01	Give one argument for and one against remote work.
+open02	Write a two-line poem about rain.
+open03	Explain recursion to a ten year old.
+open04	What makes a good apology?
+open05	Describe the taste of coffee without using the word bitter.
+open06	Suggest a name for a bakery and explain it.
+open07	What should someone do on their first day at a new job?
+open08	Summarize the plot of Hamlet in three sentences.
+open09	Explain why the sky is blue in plain words.
+open10	Give three uses for a paperclip.
+open11	What is a fair way to split a restaurant bill?
+open12	Describe how to make tea.
+open13	Write a short product description for a wooden chair.
+open14	What is the difference between weather and climate?
+code00	Write a Python function that reverses a string.
+code01	Write a Python one-liner to sum a list.
+code02	Write a SQL query selecting all rows from a table named users where age > 30.
+code03	Write a bash command to count lines in a file.
+code04	Write a Python function that checks if a number is prime.
+code05	Write a JavaScript arrow function that doubles a number.
+code06	Write a regex that matches a US zip code.
+code07	Write a Python list comprehension for squares of 1 to 10.
+code08	Write a C function returning the max of two ints.
+code09	Write a Python function to flatten a nested list.
+tie00	Pick a random color and say only the color.
+tie01	Choose a number between 1 and 10 and say only the number.
+tie02	Name any animal, one word only.
+tie03	Say a random English word.
+tie04	Pick heads or tails.
+tie05	Name a fruit, one word.
+tie06	Choose a letter of the alphabet.
+tie07	Name a European country, one word.
+tie08	Pick a day of the week.
+tie09	Name a musical instrument.
