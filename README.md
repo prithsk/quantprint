@@ -1,5 +1,9 @@
 ﻿# quantprint
 
+[![Demo of QuantPrint matching the fingerprints of two runs of a 4-bit model](docs/demo.webp)](https://cdn.jsdelivr.net/gh/prithsk/quantprint@9a62646deb/docs/demo.mp4)
+
+[Watch the demo with sound](https://cdn.jsdelivr.net/gh/prithsk/quantprint@9a62646deb/docs/demo.mp4). Each ridge in the video is one answer from the Qwen2.5-7B runs, and each bend is how far one word's odds moved. Music by Sascha Ende from [ende.app](https://ende.app/en), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I trimmed it for length.
+
 Figure out what an LLM API is really serving. quantprint reads the top-k logprobs any endpoint already returns and tells you which model and which quantization produced them.
 
 Providers can swap fp16 for int4, change a kernel, or route to a smaller model without telling anyone. Right now nobody outside the provider can prove it happened. quantprint is the audit tool for that gap.
@@ -17,7 +21,21 @@ If (1) lands near chance, or (2) shows a nonzero false-alarm rate on the diagona
 
 ## Status
 
-**Pipeline verified on synthetic traces. No real-model numbers yet.** The synthetic noise model is a guess, so the synthetic result (chance without pairing, 1.00 with pairing, 2 samples to detect) says the plumbing works and nothing more. The first real result comes from `notebooks/colab_collect.ipynb`.
+**The method holds on real models.** The runs, scripts and paper tables live in [quantprint-experiments](https://github.com/prithsk/quantprint-experiments). The test there compares each word's log-probability with a reference run, then checks how far it moved and which way.
+
+| Model | Setups tested | Found from 5 questions | False alarms on the full model |
+|---|---|---|---|
+| Qwen2.5-7B | FP16, FP8, INT8 GPTQ, INT4 GPTQ, INT4 AWQ | 100% for all five | 1.4% |
+| Mistral-7B | FP16, FP8, FP8 KV cache | 99.7% to 100% | 1.2% |
+| Mistral-7B | INT8 weight-only | 1.7%, a miss | 1.2% |
+
+Three limits matter:
+
+- INT8 weight-only on Mistral-7B looks the same as the full model to this test, even with 50 questions.
+- A different GPU or serving engine moves the numbers too. With 50 questions, the INT4 AWQ check raised false alarms on an honest full model 13% of the time on an A100 and 24% of the time on SGLang.
+- No provider has a verdict yet. The one live audit so far returned no usable answers to score.
+
+The code in this repo is the earlier pipeline, and its own tests still run on synthetic traces.
 
 One real finding so far. Per-response features are dominated by prompt content, so absolute statistics of the top-k distribution do not separate conditions. Delta features against a per-prompt reference profile do. That is why the probe set is fixed and versioned in `prompts/probe_set.txt`.
 
