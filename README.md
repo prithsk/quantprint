@@ -29,8 +29,9 @@ If (1) lands near chance, or (2) shows a nonzero false-alarm rate on the diagona
 | Mistral-7B | FP16, FP8, FP8 KV cache | 99.7% to 100% | 1.2% |
 | Mistral-7B | INT8 weight-only | 1.7%, a miss | 1.2% |
 
-Three limits matter:
+Four limits matter:
 
+- The rule above asks for zero false alarms, and this test does not meet it. It is set to allow about 1%, and it measured 1.4% on Qwen2.5-7B.
 - INT8 weight-only on Mistral-7B looks the same as the full model to this test, even with 50 questions.
 - A different GPU or serving engine moves the numbers too. With 50 questions, the INT4 AWQ check raised false alarms on an honest full model 13% of the time on an A100 and 24% of the time on SGLang.
 - No provider has a verdict yet. The one live audit so far returned no usable answers to score.

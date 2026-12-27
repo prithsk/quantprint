@@ -17,7 +17,7 @@ If (1) is near chance or (2) has a nonzero false-alarm rate on the diagonal, the
 
 ## Status
 
-**Pipeline verified on synthetic traces. No real-model numbers yet.** The synthetic noise model is a guess, so the synthetic result (chance without pairing, 1.00 with pairing, 2 samples to detect) says the plumbing works and nothing else. The first real result comes from `notebooks/colab_collect.ipynb`.
+**The method holds on real models.** The results and their limits are in the [main README](../README.md), and the runs live in [quantprint-experiments](https://github.com/prithsk/quantprint-experiments). The tests in this folder still run on synthetic traces.
 
 The one real finding so far: per-response features are dominated by prompt content. Absolute statistics of the top-k distribution do not separate conditions. Delta features against a per-prompt reference profile do. That is why the probe set is fixed and versioned in `prompts/probe_set.txt`.
 
