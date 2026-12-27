@@ -1,8 +1,8 @@
 ﻿# quantprint
 
-[![Demo of QuantPrint matching the fingerprints of two runs of a 4-bit model](docs/demo.webp)](https://cdn.jsdelivr.net/gh/prithsk/quantprint@9a62646deb/docs/demo.mp4)
+[![Demo of QuantPrint matching the fingerprints of two runs of a 4-bit model](docs/demo.webp)](https://cdn.jsdelivr.net/gh/prithsk/quantprint@feade5b1f1/docs/demo.mp4)
 
-[Watch the demo with sound](https://cdn.jsdelivr.net/gh/prithsk/quantprint@9a62646deb/docs/demo.mp4). Each ridge in the video is one answer from the Qwen2.5-7B runs, and each bend is how far one word's odds moved. Music by Sascha Ende from [ende.app](https://ende.app/en), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I trimmed it for length.
+[Watch the demo with sound](https://cdn.jsdelivr.net/gh/prithsk/quantprint@feade5b1f1/docs/demo.mp4). Each ridge in the video is one answer from the Qwen2.5-7B runs and each bend shows how far one word's odds moved. Sascha Ende made the music and it comes from [ende.app](https://ende.app/en) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I trimmed it for length.
 
 Figure out what an LLM API is really serving. quantprint reads the top-k logprobs any endpoint already returns and tells you which model and which quantization produced them.
 
